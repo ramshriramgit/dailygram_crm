@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <title>Official Invitation - {{ full_name }}</title>
+    <style>
+        @page {
+            size: A5 portrait;
+            margin: 0;
+        }
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Helvetica', 'Arial', sans-serif;
+            background-color: #1a1a1a;
+            color: #fff;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        .no-print-zone {
+            padding: 20px;
+            width: 100%;
+            background: #222;
+            border-bottom: 1px solid #333;
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        .btn {
+            padding: 10px 24px;
+            border-radius: 8px;
+            font-weight: bold;
+            cursor: pointer;
+            text-decoration: none;
+            transition: all 0.2s;
+            border: none;
+            font-size: 14px;
+        }
+        .btn-print {
+            background: #cc2b2b;
+            color: white;
+        }
+
+        .invite-outer {
+            margin: 40px auto;
+            width: 500px;
+            height: 700px;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.5);
+            position: relative;
+        }
+        .invite-container {
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(180deg, #1a1a1a 0%, #000 100%);
+            position: relative;
+            padding: 40px 20px;
+            text-align: center;
+            box-sizing: border-box;
+            border: 10px solid #cc2b2b;
+        }
+        h1 {
+            font-size: 28px;
+            color: #cc2b2b;
+            margin: 0;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+        .invitation-text {
+            font-size: 14px;
+            color: #aaa;
+            margin: 15px 0;
+            letter-spacing: 1px;
+        }
+        .nominee-box {
+            background: rgba(204, 43, 43, 0.1);
+            border: 1px solid #cc2b2b;
+            padding: 15px;
+            margin: 20px 0;
+            border-radius: 8px;
+        }
+        .nominee-name {
+            font-size: 20px;
+            font-weight: bold;
+            color: #fff;
+        }
+        .event-details {
+            margin-top: 30px;
+            border-top: 1px solid #333;
+            padding-top: 20px;
+        }
+        .detail-row {
+            margin-bottom: 15px;
+        }
+        .label {
+            font-size: 10px;
+            color: #666;
+            text-transform: uppercase;
+            font-weight: bold;
+        }
+        .value {
+            font-size: 14px;
+            color: #ddd;
+            font-weight: bold;
+        }
+        .footer-note {
+            font-size: 8px;
+            color: #444;
+            position: absolute;
+            bottom: 20px;
+            width: 100%;
+            left: 0;
+        }
+
+        @media print {
+            body { background: #000; margin: 0; }
+            .no-print-zone { display: none !important; }
+            .invite-outer {
+                width: 100%;
+                height: 100vh;
+                margin: 0;
+                box-shadow: none;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="invite-outer">
+        <div class="invite-container">
+            <h1>Official Invitation</h1>
+            <div class="invitation-text">You are cordially invited to attend</div>
+            
+            <div class="nominee-box">
+                <div class="label" style="color: #888;">Nominee Guest</div>
+                <div class="nominee-name">{{ full_name }}</div>
+            </div>
+
+            <div class="event-details">
+                <div class="detail-row">
+                    <div class="label">Ceremony Date</div>
+                    <div class="value">{{ event_date }}</div>
+                </div>
+                <div class="detail-row">
+                    <div class="label">Venue</div>
+                    <div class="value">Grand Ballroom, Hotel Emerald</div>
+                </div>
+                <div class="detail-row">
+                    <div class="label">Seat Classification</div>
+                    <div class="value">VIP Shortlisted Guest</div>
+                </div>
+            </div>
+
+            <div class="footer-note">
+                NON-TRANSFERABLE • VALID FOR ONE GUEST ONLY
+            </div>
+        </div>
+    </div>
+</body>
+</html>

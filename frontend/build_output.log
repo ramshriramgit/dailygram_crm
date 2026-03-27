@@ -1,0 +1,24 @@
+yarn run v1.22.22
+warning ../../../../../../../package.json: No license field
+$ vite build --base=/assets/crm/frontend/ && yarn copy-html-entry
+vite v4.5.14 building for production...
+transforming...
+✓ 93 modules transformed.
+[vite-plugin-pwa:build] [vite]: Rollup failed to resolve import "/assets/crm/images/logo.svg" from "/Users/raunak/.gemini/antigravity/scratch/frappe-bench/apps/crm/frontend/src/pages/Nominate.vue".
+This is most likely unintended because it can break your application at runtime.
+If you do want to externalize this module explicitly add it to
+`build.rollupOptions.external`
+error during build:
+Error: [vite]: Rollup failed to resolve import "/assets/crm/images/logo.svg" from "/Users/raunak/.gemini/antigravity/scratch/frappe-bench/apps/crm/frontend/src/pages/Nominate.vue".
+This is most likely unintended because it can break your application at runtime.
+If you do want to externalize this module explicitly add it to
+`build.rollupOptions.external`
+    at viteWarn (file:///Users/raunak/.gemini/antigravity/scratch/frappe-bench/apps/crm/frontend/node_modules/vite/dist/node/chunks/dep-827b23df.js:48272:27)
+    at onRollupWarning (file:///Users/raunak/.gemini/antigravity/scratch/frappe-bench/apps/crm/frontend/node_modules/vite/dist/node/chunks/dep-827b23df.js:48304:9)
+    at onwarn (file:///Users/raunak/.gemini/antigravity/scratch/frappe-bench/apps/crm/frontend/node_modules/vite/dist/node/chunks/dep-827b23df.js:48032:13)
+    at file:///Users/raunak/.gemini/antigravity/scratch/frappe-bench/apps/crm/frontend/node_modules/vite/node_modules/rollup/dist/es/shared/node-entry.js:24305:13
+    at Object.logger [as onLog] (file:///Users/raunak/.gemini/antigravity/scratch/frappe-bench/apps/crm/frontend/node_modules/vite/node_modules/rollup/dist/es/shared/node-entry.js:25979:9)
+    at ModuleLoader.handleInvalidResolvedId (file:///Users/raunak/.gemini/antigravity/scratch/frappe-bench/apps/crm/frontend/node_modules/vite/node_modules/rollup/dist/es/shared/node-entry.js:24891:26)
+    at file:///Users/raunak/.gemini/antigravity/scratch/frappe-bench/apps/crm/frontend/node_modules/vite/node_modules/rollup/dist/es/shared/node-entry.js:24851:26
+error Command failed with exit code 1.
+info Visit https://yarnpkg.com/en/docs/cli/run for documentation about this command.

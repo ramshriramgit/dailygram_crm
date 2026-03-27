@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <title>Recognition Certificate - {{ full_name }}</title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;700;900&family=Playfair+Display:ital,wght@0,700;1,700&display=swap" rel="stylesheet">
+    <style>
+        @page {
+            size: A4 landscape;
+            margin: 0;
+        }
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Outfit', sans-serif;
+            background-color: #f0f2f5;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            min-height: 100vh;
+        }
+
+        /* Preview Only Header */
+        .preview-header {
+            width: 100%;
+            padding: 15px 0;
+            background: #1a1a1a;
+            color: #fff;
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+        }
+        .btn-download {
+            background: #c5a022;
+            color: white;
+            padding: 10px 25px;
+            border-radius: 5px;
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 14px;
+            transition: background 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .btn-download:hover {
+            background: #a6861c;
+        }
+
+        /* Certificate Styles */
+        .cert-outer {
+            margin: 60px auto;
+            width: 1080px;
+            height: 760px;
+            background: #fff;
+            padding: 0;
+            position: relative;
+            {% if not is_pdf %}
+            box-shadow: 0 40px 100px rgba(0,0,0,0.15);
+            {% endif %}
+        }
+        
+        .main-frame {
+            width: 100%;
+            height: 100%;
+            border: 40px solid #1a2a40; /* Corporate Navy */
+            box-sizing: border-box;
+            position: relative;
+            background: #fff;
+        }
+
+        .inner-frame {
+            border: 2px solid #c5a022; /* Corporate Gold */
+            height: calc(100% - 20px);
+            margin: 10px;
+            position: absolute;
+            top: 0; left: 0; right: 0; bottom: 0;
+        }
+
+        .content-area {
+            height: 100%;
+            padding: 80px;
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            position: relative;
+            z-index: 2;
+        }
+
+        .decorative-elements {
+            position: absolute;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background-image: radial-gradient(circle at 50% 50%, rgba(197, 160, 34, 0.03) 0%, transparent 70%);
+            pointer-events: none;
+        }
+
+        .header-section h1 {
+            font-size: 56px;
+            margin: 0;
+            color: #1a2a40;
+            text-transform: uppercase;
+            letter-spacing: 6px;
+            font-weight: 900;
+        }
+        .header-section h2 {
+            font-size: 20px;
+            color: #c5a022;
+            margin: 15px 0 0;
+            letter-spacing: 4px;
+            font-weight: 400;
+        }
+
+        .presented-to {
+            font-size: 16px;
+            color: #666;
+            margin-top: 40px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .nominee-name {
+            font-family: 'Playfair Display', serif;
+            font-size: 52px;
+            color: #1a2a40;
+            margin: 20px 0;
+            font-style: italic;
+            position: relative;
+            display: inline-block;
+        }
+        .nominee-name::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 10%;
+            width: 80%;
+            height: 1px;
+            background: #c5a022;
+        }
+
+        .award-description {
+            font-size: 18px;
+            line-height: 1.8;
+            color: #444;
+            max-width: 750px;
+            margin: 0 auto;
+        }
+        .award-category {
+            color: #1a2a40;
+            font-weight: 700;
+        }
+
+        .footer-section {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            padding: 0 40px;
+        }
+
+        .signature-box {
+            text-align: center;
+            width: 200px;
+        }
+        .signature-img {
+            height: 50px;
+            margin-bottom: 5px;
+            border-bottom: 1px solid #ddd;
+        }
+        .signature-title {
+            font-size: 11px;
+            color: #888;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .date-box {
+            text-align: right;
+        }
+        .date-value {
+            font-size: 18px;
+            font-weight: 700;
+            color: #1a2a40;
+        }
+
+        /* PDF Overrides */
+        {% if is_pdf %}
+        body { background: white; }
+        .cert-outer { margin: 0; border: none; }
+        .preview-header { display: none !important; }
+        {% endif %}
+
+        @media print {
+            .preview-header { display: none !important; }
+            body { background: #fff; }
+            .cert-outer { margin: 0; box-shadow: none; }
+        }
+    </style>
+</head>
+<body>
+    {% if not is_pdf %}
+    <div class="preview-header">
+        <a href="{{ download_link }}" class="btn-download">
+            <svg style="width:18px;height:18px" viewBox="0 0 24 24"><path fill="currentColor" d="M5,20H19V18H5M19,9H15V3H9V9H5L12,16L19,9Z"/></svg>
+            Download Official PDF Certificate
+        </a>
+    </div>
+    {% endif %}
+
+    <div class="cert-outer">
+        <div class="main-frame">
+            <div class="inner-frame"></div>
+            <div class="decorative-elements"></div>
+            
+            <div class="content-area">
+                <div class="header-section">
+                    <h1>Certificate</h1>
+                    <h2>OF EXCELLENCE & RECOGNITION</h2>
+                </div>
+
+                <div class="main-content">
+                    <div class="presented-to">This recognition is proudly awarded to</div>
+                    <div class="nominee-name">{{ full_name }}</div>
+                    
+                    <div class="award-description">
+                        In recognition of outstanding professional achievements and visionary leadership 
+                        within the <span class="award-category">{{ doc.award_category or "Corporate Excellence" }}</span> sector. 
+                        Your nomination has been evaluated and officially shortlisted by the 
+                        Awards Jury for the upcoming Ceremony.
+                    </div>
+                </div>
+
+                <div class="footer-section">
+                    <div class="signature-box">
+                        <div class="signature-img"></div>
+                        <div class="signature-title">Chairman, Jury Panel</div>
+                    </div>
+
+                    <div class="date-box">
+                        <div class="date-value">{{ date }}</div>
+                        <div class="signature-title">Official Issue Date</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
